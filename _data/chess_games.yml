@@ -1,0 +1,11 @@
+- white: Furman Slavomir
+  black: Jan Mederly
+  white_elo: 1720  # Optional
+  black_elo: 1310  # Optional
+  event: Majstrovstvá Slovenska 2021
+  date: 21.07.2021
+  result: 0-1
+  pgn: |
+    1.d4 f5 2.g3 Nf6 3.Bg2 d6 4.Nf3 g6 5.O-O Bg7 6.b3 O-O 7.Bb2 Qe8 8.c4 Nbd7 9.d5 Nc5 10.Nc3 e6 11.dxe6 Nxe6 12.Qc2 Ne4 13.Nxe4 fxe4 14.Bxg7 exf3 15.Bxf8 fxg2 16.Kxg2 Qxf8 17.Qe4 Rb8 18.h4 b6 19.f3 Qf7 20.Rh1 Bb7 21.Qd3 Rf8 22.h5 g5 23.h6 g4 24.Raf1 Ng5 25.Rh4 gxf3+ 26.exf3 Nxf3 27.Rg4+ Kh8 28.Qc3+ Ne5+
+    
+    

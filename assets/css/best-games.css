@@ -1,0 +1,231 @@
+/* Best Games Page Styles */
+
+.games-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.25rem;
+}
+
+.games-container h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    color: #1a1a2e;
+}
+
+.games-container > p {
+    text-align: center;
+    color: #718096;
+    font-size: 1.125rem;
+    margin-bottom: 2.5rem;
+}
+
+.game-viewer {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+}
+
+@media (max-width: 968px) {
+    .game-viewer {
+        grid-template-columns: 1fr;
+    }
+}
+
+.board-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #f7fafc 0%, #ffffff 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#chessboard {
+    width: 500px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+
+.board-controls {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.board-controls button {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.board-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+}
+
+.board-controls button:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.game-info {
+    background: linear-gradient(135deg, #f7fafc 0%, #ffffff 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.game-selector {
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #f7fafc 0%, #ffffff 100%);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.game-selector label {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: #1a1a2e;
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.game-selector select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: white;
+    color: #2d3748;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+}
+
+.game-selector select:hover {
+    border-color: #0f3460;
+}
+
+.game-selector select:focus {
+    outline: none;
+    border-color: #e94560;
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+.game-metadata {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background-color: white;
+    border-radius: 8px;
+    border-left: 4px solid #e94560;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.game-metadata h3 {
+    margin-top: 0;
+    color: #1a1a2e;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.game-metadata p {
+    margin: 0.5rem 0;
+    color: #718096;
+}
+
+.game-metadata strong {
+    color: #2d3748;
+}
+
+.moves-list {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.moves-list h3 {
+    margin-top: 0;
+    color: #1a1a2e;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.move-pair {
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.move-pair:hover {
+    background-color: #f7fafc;
+}
+
+.move-number {
+    font-weight: 700;
+    color: #718096;
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.move {
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    margin: 0 0.25rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.move:hover {
+    background-color: #e3f2fd;
+    color: #0f3460;
+}
+
+.move.current {
+    background: linear-gradient(135deg, #e94560 0%, #d63447 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(233, 69, 96, 0.3);
+}
+
+.flip-board {
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flip-board:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+}

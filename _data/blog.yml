@@ -1,0 +1,30 @@
+title: Blog
+description: Novinky a články z Levického šachového klubu
+posts:
+  - title: Úspešný rok 2025
+    date: 2025-12-20
+    author: xxxxx
+    excerpt: Ohliadnutie sa za úspešným rokom plným turnajov a rastu nášho klubu.
+    tags:
+      - novinky
+      - turnaje
+      - klub
+    featured: true
+
+  - title: Noví členovia vítaní
+    date: 2025-11-15
+    author: xxxxxx
+    excerpt: Pozývame všetkých záujemcov o šach, aby sa pridali k nášmu klubu.
+    tags:
+      - členstvo
+      - komunita
+    featured: false
+
+  - title: Príprava na zimnú sezónu
+    date: 2025-10-01
+    author: xxxxxxx
+    excerpt: Plány a prípravy na nadchádzajúce zimné turnaje a aktivity.
+    tags:
+      - turnaje
+      - plány
+    featured: false

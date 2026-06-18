@@ -1,0 +1,71 @@
+---
+layout: default
+title: Nedávne najlepšie partie
+permalink: /pages/best-games/
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/best-games.css' | relative_url }}">
+
+<div class="games-container">
+    <h1>Nedávne najlepšie partie</h1>
+    
+    <p>Prezrite si najzaujímavejšie partie našich členov</p>
+    
+    <div class="game-selector">
+        <label for="gameSelect"><strong>Vyberte partiu:</strong></label>
+        <select id="gameSelect" onchange="loadSelectedGame()">
+            <option value="">-- Vyberte partiu --</option>
+            {% for game in site.data.chess_games %}
+            <option value="{{ forloop.index0 }}">{{ game.white }} vs {{ game.black }} ({{ game.date }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="game-viewer" id="gameViewer" style="display: none;">
+        <div class="board-container">
+            <div id="chessboard"></div>
+            <div class="board-controls">
+                <button onclick="goToStart()" id="btnStart">⏮ Začiatok</button>
+                <button onclick="goToPrevious()" id="btnPrev">◀ Späť</button>
+                <button onclick="goToNext()" id="btnNext">▶ Ďalej</button>
+                <button onclick="goToEnd()" id="btnEnd">⏭ Koniec</button>
+            </div>
+            <button class="flip-board" onclick="flipBoard()">🔄 Otočiť šachovnicu</button>
+        </div>
+
+        <div class="game-info">
+            <div class="game-metadata" id="gameMetadata"></div>
+            <div class="moves-list" id="movesList">
+                <h3>Ťahy</h3>
+                <div id="movesContent"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- External Libraries -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+
+<!-- Game Data from Jekyll -->
+<script>
+const gamesData = [
+{% for game in site.data.chess_games %}
+{
+    white: {{ game.white | jsonify }},
+    black: {{ game.black | jsonify }},
+    {% if game.white_elo %}white_elo: {{ game.white_elo | jsonify }},{% endif %}
+    {% if game.black_elo %}black_elo: {{ game.black_elo | jsonify }},{% endif %}
+    event: {{ game.event | jsonify }},
+    date: {{ game.date | jsonify }},
+    result: {{ game.result | jsonify }},
+    pgn: {{ game.pgn | jsonify }}
+}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+];
+</script>
+
+<!-- Custom Script -->
+<script src="{{ '/assets/js/best-games.js' | relative_url }}"></script>

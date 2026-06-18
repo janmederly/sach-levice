@@ -1,0 +1,39 @@
+# Downloadable files for the resources page
+# Place actual files in the _files directory and reference them here
+
+# Categories: rules, training, tournament, documents, other
+
+- name: Stanovy klubu
+  description: Oficiálne stanovy Levického šachového klubu
+  path: /_files/stanovy_klub.pdf
+  type: pdf
+  category: documents
+  size: 250 KB
+  date: 2025.01.15
+  tags:
+    - stanovy
+    - klub
+    - dokumenty
+
+- name: Prihlasovací formulár
+  description: Formulár na prihlásenie nového člena do klubu
+  path: /_files/prihlaska.pdf
+  type: pdf
+  category: documents
+  size: 150 KB
+  date: 2025.03.01
+  tags:
+    - prihlaska
+    - formulár
+
+- name: Šachové pravidlá FIDE
+  description: Oficiálne pravidlá šachu podľa FIDE (v slovenčine)
+  path: /_files/pravidla_fide.pdf
+  type: pdf
+  category: rules
+  size: 1.2 MB
+  date: 2024.01.01
+  author: FIDE
+  tags:
+    - pravidlá
+    - FIDE

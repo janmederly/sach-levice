@@ -1,0 +1,62 @@
+title: Levický Šachový Klub
+email: info@levicesach.com
+description: >-
+  Komunitný šachový klub pre hráčom všetkých vekových kategórií a úrovní zručností.
+  Pripojte sa k nám na týždenných stretnutiach, turnajoch a lekciách.
+baseurl: ""
+url: ""
+
+# Build settings
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-asciidoc
+
+# AsciiDoc settings
+asciidoc:
+  processor: asciidoctor
+asciidoctor:
+  attributes:
+    - source-highlighter=rouge
+    - icons=font
+    - idprefix=_
+    - idseparator=-
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      liquid: true
+  - scope:
+      path: "assets"
+    values:
+      visibility: "system"
+
+  - scope:
+      path: "README"
+    values:
+      visibility: "system"
+
+collections:
+  tournaments:
+    output: true
+  lessons:
+    output: true
+
+# Navigation
+navigation:
+  - title: Domov
+    url: /
+  - title: O nás
+    url: /pages/about/
+  - title: Kalendár
+    url: /pages/calendar/
+  # - title: Členovia
+  #   url: /pages/members/
+  - title: Blog
+    url: /blog/
+  - title: Nedávne najlepšie partie
+    url: /pages/best-games/
+  - title: Dokumenty
+    url: /pages/resources/

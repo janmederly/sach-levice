@@ -1,0 +1,13 @@
+# Recurring activities that repeat on specific days of the week
+# day: 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
+# exceptions: list of dates (YYYY-MM-DD) when this recurring event should NOT appear
+
+- title: Klubové stretnutie
+  day: 5
+  time: 18:00 - 22:00
+  location: Komunitné centrum Junior
+  description: Voľná hra, lekcie, tréning
+  color: "#4CAF50"  # Green for regular activities
+  exceptions:
+    - 2025-12-26
+    - 2026-01-02 

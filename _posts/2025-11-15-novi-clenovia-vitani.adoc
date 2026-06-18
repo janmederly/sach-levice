@@ -1,0 +1,45 @@
+---
+layout: post
+title: Noví členovia vítaní
+date: 2025-11-15
+author: xxxx
+tags:
+  - členstvo
+  - komunita
+---
+
+= Noví členovia vítaní
+
+Levický šachový klub otvára svoje dvere pre všetkých záujemcov o šachovú hru!
+
+== Prečo sa stať členom?
+
+Členstvo v našom klube prináša mnoho výhod:
+
+* Pravidelné tréningy a lekcie
+* Účasť na klubových turnajoch
+* Prístup k šachovým materiálom a literatúre
+* Možnosť reprezentovať klub na súťažiach
+* Skvelá komunita šachových nadšencov
+
+== Ako sa prihlásiť?
+
+Stačí prísť na naše pravidelné stretnutie každý piatok od 18:00 v Komunitnom centre Junior. Prvá návšteva je zdarma!
+
+== Členské poplatky
+
+[cols="1,1"]
+|===
+|Kategória |Ročný poplatok
+
+|Dospelí
+|100 €
+
+|Študenti
+|60 €
+
+|Seniori
+|60 €
+|===
+
+Tešíme sa na vás!

@@ -1,0 +1,93 @@
+---
+layout: default
+title: Kalendár
+permalink: /pages/calendar/
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/calendar.css' | relative_url }}">
+
+<div class="calendar-container">
+    <h1>Kalendár udalostí</h1>
+
+    <div class="calendar-legend">
+        <strong>Legenda:</strong>
+        <div class="legend-item">
+            <div class="legend-color special"></div>
+            <span>Špeciálne podujatia</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color regular"></div>
+            <span>Pravidelné aktivity</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color today"></div>
+            <span>Dnešný deň</span>
+        </div>
+    </div>
+
+    <div class="calendar-header">
+        <h2 id="currentMonth"></h2>
+        <div class="calendar-nav">
+            <button onclick="previousMonth()">← Predošlý</button>
+            <button onclick="currentMonth()">Dnes</button>
+            <button onclick="nextMonth()">Ďalší →</button>
+        </div>
+    </div>
+
+    <div class="calendar-grid" id="calendar"></div>
+
+    <div class="event-details" id="eventDetails">
+        <h3>Udalosti</h3>
+        <div id="eventList"></div>
+    </div>
+
+    <div class="regular-activities">
+        <h3>Pravidelné aktivity</h3>
+        <h4>Každý piatok</h4>
+        <p><strong>18:00 - 22:00</strong> - Stretnutia klubu</p>
+        <ul>
+            <li>Miesto: Komunitné centrum Junior</li>
+            <li>Voľná hra, lekcie, tréning</li>
+        </ul>
+
+        <h4>Kontakt pre registráciu</h4>
+        <p>Pre registráciu na turnaje alebo viac informácií nás kontaktujte:</p>
+        <ul>
+            <li>Email: [pridať email]</li>
+            <li>Telefón: [pridať telefón]</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    // Load events from Jekyll data
+    const events = [
+    {% for event in site.data.events %}
+    {
+        date: '{{ event.date }}',
+        title: '{{ event.title }}',
+        time: '{{ event.time }}',
+        location: '{{ event.location }}',
+        description: '{{ event.description }}',
+        recurring: false
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+    ];
+
+    // Load recurring events
+    const recurringEvents = [
+    {% for event in site.data.recurring_events %}
+    {
+        day: {{ event.day }},
+        title: '{{ event.title }}',
+        time: '{{ event.time }}',
+        location: '{{ event.location }}',
+        description: '{{ event.description }}',
+        color: '{{ event.color }}',
+        recurring: true,
+        exceptions: [{% if event.exceptions %}{% for exception in event.exceptions %}'{{ exception }}'{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}]
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+    ];
+</script>
+<script src="{{ '/assets/js/calendar.js' | relative_url }}"></script>

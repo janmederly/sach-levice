@@ -1,0 +1,117 @@
+---
+layout: default
+title: Zdroje
+permalink: /pages/resources/
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/resources.css' | relative_url }}">
+
+<div class="resources-container">
+    <h1>Zdroje na stiahnutie</h1>
+    <p>Tu nájdete užitočné materiály a dokumenty.</p>
+
+    {% if site.data.files %}
+        {% assign files_by_category = site.data.files | group_by: "category" %}
+        
+        {% for category in files_by_category %}
+        <div class="resource-section">
+            <h2>
+                {% case category.name %}
+                    {% when "rules" %}📋 Pravidlá a predpisy
+                    {% when "training" %}📚 Tréningové materiály
+                    {% when "tournament" %}🏆 Turnajové materiály
+                    {% when "documents" %}📄 Dokumenty klubu
+                    {% when "other" %}📦 Ostatné
+                    {% else %}{{ category.name }}
+                {% endcase %}
+            </h2>
+            
+            <ul class="file-list">
+                {% for file in category.items %}
+                <li class="file-item">
+                    <div class="file-name">
+                        <span class="file-icon">
+                            {% if file.type == "pdf" %}📕
+                            {% elsif file.type == "doc" or file.type == "docx" %}📘
+                            {% elsif file.type == "xls" or file.type == "xlsx" %}📗
+                            {% elsif file.type == "zip" %}📦
+                            {% elsif file.type == "pgn" %}♟️
+                            {% else %}📄
+                            {% endif %}
+                        </span>
+                        {{ file.name }}
+                    </div>
+                    
+                    {% if file.description %}
+                    <div class="file-description">{{ file.description }}</div>
+                    {% endif %}
+                    
+                    <div class="file-meta">
+                        {% if file.size %}<span>📊 {{ file.size }}</span>{% endif %}
+                        {% if file.date %}<span>📅 {{ file.date }}</span>{% endif %}
+                        {% if file.author %}<span>👤 {{ file.author }}</span>{% endif %}
+                    </div>
+                    
+                    {% if file.tags %}
+                    <div style="margin-bottom: 10px;">
+                        {% for tag in file.tags %}
+                        <span class="category-tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <a href="{{ file.path | relative_url }}" class="file-download" download>
+                        ⬇️ Stiahnuť {{ file.type | upcase }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+        
+    {% else %}
+        <div class="empty-state">
+            <h2>📭 Zatiaľ tu nie sú žiadne súbory</h2>
+            <p>Zdroje budú pridané čoskoro. Sledujte túto stránku pre aktualizácie.</p>
+        </div>
+    {% endif %}
+
+    <div class="resource-section">
+        <h2>Užitočné odkazy</h2>
+        <ul class="file-list">
+            <li class="file-item">
+                <div class="file-name">
+                    <span class="file-icon">🌐</span>
+                    Šachový zväz Slovenska
+                </div>
+                <div class="file-description">Oficiálna stránka ŠZS s pravidlami, turnajmi a novinkami</div>
+                <a href="https://www.chess.sk" target="_blank" class="file-download">
+                    🔗 Navštíviť stránku
+                </a>
+            </li>
+            
+            <li class="file-item">
+                <div class="file-name">
+                    <span class="file-icon">🌐</span>
+                    Lichess.org
+                </div>
+                <div class="file-description">Bezplatná šachová platforma na hranie online a tréning</div>
+                <a href="https://lichess.org" target="_blank" class="file-download">
+                    🔗 Navštíviť stránku
+                </a>
+            </li>
+            
+            <li class="file-item">
+                <div class="file-name">
+                    <span class="file-icon">🌐</span>
+                    Chess.com
+                </div>
+                <div class="file-description">Najväčšia online šachová komunita s lekciami a turnajmi</div>
+                <a href="https://chess.com" target="_blank" class="file-download">
+                    🔗 Navštíviť stránku
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+

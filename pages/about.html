@@ -1,0 +1,51 @@
+---
+layout: default
+title: O našom klube
+permalink: /pages/about/
+---
+
+<div class="about-container">
+  <h1>{{ site.data.about.title }}</h1>
+  
+  <div class="intro-text">
+    <p>{{ site.data.about.intro }}</p>
+  </div>
+
+  <h2>{{ site.data.about.mission.title }}</h2>
+  <p>{{ site.data.about.mission.content }}</p>
+
+  <h2>{{ site.data.about.leadership.title }}</h2>
+  <div class="leadership-grid">
+    {% for member in site.data.about.leadership.members %}
+    <div class="leadership-card">
+      <strong>{{ member.role }}</strong>
+      <p>{{ member.name }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>{{ site.data.about.schedule.title }}</h2>
+  <div class="schedule-box">
+    <p>{{ site.data.about.schedule.intro }}</p>
+    <ul>
+      {% for activity in site.data.about.schedule.activities %}
+      <li><strong>{{ activity.time }}</strong>: {{ activity.description }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <h2>{{ site.data.about.membership.title }}</h2>
+  <div class="membership-box">
+    <p>{{ site.data.about.membership.intro }}</p>
+    <ul>
+      {% for fee in site.data.about.membership.fees %}
+      <li><strong>{{ fee.category }}</strong>: {{ fee.price }}</li>
+      {% endfor %}
+    </ul>
+    <p><em>{{ site.data.about.membership.note }}</em></p>
+  </div>
+
+  <div class="cta-box">
+    <p>{{ site.data.about.membership.cta }}</p>
+  </div>
+</div>

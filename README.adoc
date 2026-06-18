@@ -1,0 +1,368 @@
+= Levický Šachový Klub - Webová stránka
+:toc: left
+:toclevels: 3
+:icons: font
+:source-highlighter: rouge
+
+== Úvod
+
+V tomto repozitári sa nachádza zdrojový kód webovej stránky Levického šachového klubu. Stránka je postavená na Jekyll, generátore statických stránok, a využíva AsciiDoc pre blogové príspevky a dokumentáciu.
+
+== Časti
+
+Hlavné časti webovej stránky zahŕňajú:
+
+* *Domovská stránka* - Prehľad klubu, nadchádzajúce udalosti a novinky
+* *Stránka O nás* - História klubu, vedenie, časy stretnutí a informácie o členstve
+* *Kalendár* - Interaktívny kalendár zobrazujúci nadchádzajúce turnaje, udalosti a pravidelné aktivity
+* *Najlepšie partie* - Interaktívny prehliadač šachových partií s podporou PGN na prehliadanie zaujímavých partií členov klubu
+* *Blog* - Novinky a články z klubu
+* *Dokumenty* - Súbory na stiahnutie, pravidlá a užitočné odkazy
+
+== Technologický stack
+
+* *Jekyll* - Generátor statických stránok
+* *Ruby*
+* *AsciiDoc* - Markup jazyk prispôsobený pre technickú dokumentáciu
+* *Markdown* - Alternatívny formát pre jednoduché písanie obsahu
+* *Liquid* - Template jazyk pre generovanie HTML z dátových súborov
+* *SCSS/Sass* - CSS preprocesor pre štýlovanie
+* *JavaScript* - Použitý pre interaktívne funkcie ako šachovnica alebo kalendár
+* *Externé knižnice*:
+** chess.js
+** chessboard.js
+** jQuery
+
+== Konfigurácia
+
+=== Main konfigurácia (_config.yml)
+
+Hlavná konfigurácia stránky je uložená v súbore `_config.yml`. Kľúčové nastavenia zahŕňajú:
+
+==== Základné informácie
+
+[source,yaml]
+----
+title: Levický Šachový Klub
+email: info@levicesach.com
+description: >-
+  Komunitný šachový klub pre hráčom všetkých vekových kategórií...
+baseurl: ""
+url: ""
+----
+
+==== Navigačné menu
+
+[source,yaml]
+----
+navigation:
+  - title: Domov
+    url: /
+  - title: O nás
+    url: /pages/about/
+  - title: Kalendár
+    url: /pages/calendar/
+  - title: Blog
+    url: /blog/
+  - title: Nedávne najlepšie partie
+    url: /pages/best-games/
+  - title: Dokumenty
+    url: /pages/resources/
+----
+
+=== Dátové súbory (_data/)
+
+Stránka používa YAML dátové súbory na generovanie obsahu. Hlavné súbory zahŕňajú:
+
+==== events.yml
+
+Obsahuje jednorazové udalosti a turnaje:
+
+[source,yaml]
+----
+- date: 2025-10-25
+  title: Rapid turnaj
+  time: 18:30 - 22:00
+  location: Komunitné centrum Junior
+  description: Registrácia do 24. októbra
+----
+
+==== recurring_events.yml
+
+Obsahuje pravidelné týždenné aktivity:
+
+[source,yaml]
+----
+- title: Klubové stretnutie
+  day: 5  # 0=Nedeľa, 1=Pondelok, ..., 5=Piatok, 6=Sobota
+  time: 18:00 - 22:00
+  location: Komunitné centrum Junior
+  description: Voľná hra, lekcie, tréning
+  color: "#4CAF50"
+  exceptions:
+    - 2026-07-03
+    - 2026-09-04
+----
+
+==== chess_games.yml
+
+Obsahuje šachové partie vo formáte PGN:
+
+[source,yaml]
+----
+- white: Furman Slavomir
+  black: Jan Mederly
+  white_elo: 1720  # Nepovinné
+  black_elo: 1310  # Nepovinné
+  event: Majstrovstvá Slovenska 2021
+  date: 21.07.2021
+  result: 0-1
+  pgn: |
+    1.d4 f5 2.g3 Nf6 3.Bg2 d6...
+----
+
+==== files.yml
+
+Obsahuje súbory na stiahnutie:
+
+[source,yaml]
+----
+- name: Stanovy klubu
+  description: Oficiálne stanovy Levického šachového klubu
+  path: /_files/stanovy_klub.pdf
+  type: pdf
+  category: documents
+  size: 250 KB
+  date: 2025.01.15
+  tags:
+    - stanovy
+    - klub
+    - dokumenty
+----
+
+==== about.yml
+
+Obsahuje štruktúrovaný obsah pre stránku O nás:
+
+[source,yaml]
+----
+title: O nás
+intro: |
+  Založený v roku 1975, Levický šachový klub...
+
+mission:
+  title: Naše poslanie
+  content: Propagovať šachovú hru...
+
+leadership:
+  title: Vedenie klubu
+  members:
+    - role: Predseda
+      name: Rastislav Nikel
+    - role: Podpredseda
+      name: Peter Ševčík
+----
+
+==== blog.yml
+
+Obsahuje metadáta pre blogové príspevky (nepovinné, príspevky sú v `_posts/`), používa sa na generovanie náhľadov a zoznamov príspevkov:
+
+[source,yaml]
+----
+title: Blog
+description: Novinky a články z Levického šachového klubu
+posts:
+  - title: Úspešný rok 2025
+    date: 2025-12-20
+    author: Rastislav Nikel
+    excerpt: Ohliadnutie sa za úspešným rokom...
+    tags:
+      - novinky
+      - turnaje
+----
+
+== Štruktúra súborov
+
+----
+chess-site-jekyll/
+├── _config.yml           # Konfigurácia stránky
+├── Gemfile               
+├── index.html            # Domovská stránka
+├── _data/                # YAML dátové súbory
+│   ├── about.yml         # Obsah stránky O nás
+│   ├── blog.yml          # Metadáta blogu
+│   ├── chess_games.yml   # Šachové partie (PGN)
+│   ├── events.yml        # Jednorazové udalosti
+│   ├── files.yml         # Súbory na stiahnutie
+│   └── recurring_events.yml  # Týždenné aktivity
+├── _includes/            # HTML komponenty
+│   ├── footer.html
+│   ├── header.html
+│   └── navigation.html
+├── _layouts/             # Šablóny stránok
+│   ├── default.html      # Základný layout
+│   └── post.html         # Layout blogového príspevku
+├── _posts/               # Blogové príspevky (AsciiDoc)
+│   ├── 2025-10-01-priprava-na-zimnu-sezonu.adoc
+│   ├── 2025-11-15-novi-clenovia-vitani.adoc
+│   └── 2025-12-20-uspesny-rok-2025.adoc
+├── _sass/                # SCSS stylesheets
+│   └── main.scss         # Hlavný SCSS súbor
+├── assets/               # Statické súbory
+│   ├── css/
+│   │   ├── styles.scss   
+│   │   ├── best-games.css
+│   │   ├── calendar.css
+│   │   └── resources.css
+│   ├── js/
+│   │   ├── best-games.js # JS pre prehliadač šachových partií
+│   │   └── calendar.js   # JS pre interaktívny kalendár
+│   └── images/
+│       └── chess-logo.png
+├── pages/                # Stránky webu
+│   ├── about.html        # Stránka O nás
+│   ├── calendar.html     # Stránka kalendára
+│   ├── best-games.html   # Prehliadač šachových partií
+│   └── resources.html    # Stránka s dokumentmi a súbormi na stiahnutie
+└── _site/                # Vygenerovaná stránka (výstup)
+----
+
+== Build a spustenie
+
+=== Požiadavky
+
+* Ruby 2.7 alebo vyššie
+* Bundler
+
+NOTE: Návod na inštaláciu požiadaviek je dostupný na [Jekyll inštalácia](https://jekyllrb.com/docs/installation/)
+
+=== Inštalácia
+
+. Dependancy inštalácia:
++
+[source,bash]
+----
+bundle install
+----
+
+=== Build stránky
+
+Jednorazový build stránky:
+
+[source,bash]
+----
+bundle exec jekyll build
+----
+
+Vygenerovaná stránka bude v adresári `_site/`.
+
+=== Development server
+
+Lokálny server pre vývoj a testovanie sa spustí príkazom:
+
+[source,bash]
+----
+bundle exec jekyll serve
+----
+
+Stránka bude dostupná na adrese `http://localhost:4000`
+
+== Správa obsahu
+
+=== Pridávanie udalostí
+
+Upravte `_data/events.yml` a pridajte nový záznam:
+
+[source,yaml]
+----
+- date: 2026-07-15
+  title: Letný turnaj
+  time: 18:00 - 22:00
+  location: Komunitné centrum Junior
+  description: Registrácia do 10. júla
+----
+
+=== Pridávanie šachových partií
+
+Upravte `_data/chess_games.yml` a pridajte novú partiu:
+
+[source,yaml]
+----
+- white: Meno hráča
+  black: Meno súpera
+  white_elo: 2200  # Nepovinné
+  black_elo: 2100  # Nepovinné
+  event: Názov turnaja
+  date: 2026.06.15
+  result: 1-0
+  pgn: |
+    1.e4 e5 2.Nf3 Nc6 3.Bb5 a6...
+----
+
+=== Písanie blogových príspevkov
+
+Vytvorte nový súbor v `_posts/` s názvom `RRRR-MM-DD-nazov.adoc`:
+
+[source,asciidoc]
+----
+---
+layout: post
+title: Názov nového blogového príspevku
+date: 2026-06-18
+author: Meno autora
+tags:
+  - tag1
+  - tag2
+---
+
+= Názov nového blogového príspevku
+
+Úvodný odsek...
+
+== Názov sekcie
+
+Obsah...
+----
+
+=== Aktualizácia stránky O nás
+
+Upravte `_data/about.yml` na aktualizáciu informácií o klube, vedení, časoch stretnutí atď.
+
+=== Pridávanie zdrojov
+
+. Umiestnite súbor do adresára `_files/`
+. Pridajte metadáta do `_data/files.yml`:
++
+[source,yaml]
+----
+- name: Názov dokumentu
+  description: Popis dokumentu
+  path: /_files/nazov_suboru.pdf
+  type: pdf
+  category: documents
+  size: 250 KB
+  date: 2026.06.18
+  tags:
+    - tag1
+    - tag2
+----
+
+
+== AsciiDoc návody
+
+Pre písanie AsciiDoc obsahu exituje množstvo návodov a referencií.
+
+Medzi odporúčané zdroje patrí:
+
+* [AsciiDoc User Guide](https://docs.asciidoctor.org/asciidoc/latest/)
+* [CVUT návod](https://help.fit.cvut.cz/courses/content/asciidoc.html)
+* [Evolveum návod pre dokumentáciu](https://docs.evolveum.com/about/writing-documentation/)
+
+NOTE: CVUT a Evolveum návody obsahujú aj špecifické funkcionality ktoré nie sú podporované v štandardnom AsciiDoc
+
+== TODO
+
+* Znova reviewnuť vibecoded časti, doladiť štýly a interaktivitu
+* Doladiť obsah pre spustenie webu
+* Pridanie taktík a tréningových materiálov
+* Pridanie tabuľky členov - na toto treba nájsť zdroj dát lebo aktualizovať to ručne je nepraktické

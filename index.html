@@ -1,0 +1,84 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero">
+    <div class="container">
+        <h1>Vitajte na stránke Levického šachového klubu</h1>
+        <p class="lead">{{ site.description }}</p>
+        <a href="/pages/about/" class="btn btn-primary">O nás</a>
+        <a href="/pages/calendar/" class="btn btn-secondary">
+            Nadchádzajúce udalosti
+        </a>
+    </div>
+</section>
+
+<section class="featured">
+    <div class="container">
+        <h2 class="section-title"><a href="/pages/calendar/">Nadchádzajúce udalosti</a></h2>
+        <div class="event-cards">
+            {% if site.data.events %}
+                {% assign today = site.time | date: "%Y%m%d" %}
+                {% assign count = 0 %}
+                {% for event in site.data.events %}
+                    {% assign event_date = event.date | date: "%Y%m%d" %}
+                    {% if event_date >= today and count < 3 %}
+                    <div class="card">
+                        <h3>{{ event.title }}</h3>
+                        <p><strong>{{ event.date | date: "%d.%m.%Y" }}</strong>, {{ event.time }}</p>
+                        <p>{{ event.description }}</p>
+                        <p><small>📍 {{ event.location }}</small></p>
+                    </div>
+                    {% assign count = count | plus: 1 %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            
+            {% if site.data.recurring_events %}
+                {% for recurring in site.data.recurring_events limit:1 %}
+                <div class="card">
+                    <h3>{{ recurring.title }}</h3>
+                    <p>
+                        <strong>
+                        {% case recurring.day %}
+                            {% when 0 %}Každú nedeľu
+                            {% when 1 %}Každý pondelok
+                            {% when 2 %}Každý utorok
+                            {% when 3 %}Každú stredu
+                            {% when 4 %}Každý štvrtok
+                            {% when 5 %}Každý piatok
+                            {% when 6 %}Každú sobotu
+                        {% endcase %}
+                        </strong>
+                        , {{ recurring.time }}
+                    </p>
+                    <p>{{ recurring.description }}</p>
+                    <p><small>📍 {{ recurring.location }}</small></p>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="recent-posts">
+    <div class="container">
+        <h2 class="section-title">Novinky</h2>
+        <div class="post-grid">
+            {% for post in site.posts limit:3 %}
+            <article class="post-card">
+                <h3>
+                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                </h3>
+                <p class="post-date">{{ post.date | date: "%d. %m. %Y" }}</p>
+                <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
+                <a href="{{ post.url | relative_url }}" class="read-more">
+                    Čítať viac
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+

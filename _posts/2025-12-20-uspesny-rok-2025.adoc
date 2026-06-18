@@ -1,0 +1,36 @@
+---
+layout: post
+title: Úspešný rok 2025
+date: 2025-12-20
+author: xxxx
+tags:
+  - novinky
+  - turnaje
+  - klub
+---
+
+= Úspešný rok 2025
+
+Rok 2025 bol pre náš klub mimoriadne úspešný. Zúčastnili sme sa mnohých turnajov a privítali sme nových členov.
+
+== Turnajové úspechy
+
+Naši členovia sa zúčastnili viacerých regionálnych a národných turnajov s výbornými výsledkami:
+
+* *Rapid turnaj Levice* - 3. miesto (Ján Novák)
+* *Majstrovstvá kraja* - 5. miesto (Peter Ševčík)
+* *Vianočný turnaj* - 1. miesto (Rastislav Nikel)
+
+== Rast klubu
+
+V roku 2025 sme privítali 15 nových členov, čím sa náš klub rozrástol na celkových 45 aktívnych hráčov.
+
+== Plány na rok 2026
+
+Do nového roka vstupujeme s ambicióznymi plánmi:
+
+. Organizácia vlastného medzinárodného turnaja
+. Rozšírenie tréningových programov pre mládež
+. Spolupráca s okolitými klubmi
+
+Ďakujeme všetkým členom za ich podporu a tešíme sa na ďalší úspešný rok!

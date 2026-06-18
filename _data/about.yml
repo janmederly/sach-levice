@@ -1,0 +1,47 @@
+title: O nás
+intro: |
+  Založený v roku 1975, Levický šachový klub je miestom stretávania pre šachových nadšencov všetkých vekových kategórií a úrovní zručností. Veríme v silu šachu budovať kritické myslenie, trpezlivosť a športové správanie.
+
+mission:
+  title: Naše poslanie
+  content: Propagovať šachovú hru prostredníctvom vzdelávania, súťaženia a zapájania komunity.
+
+leadership:
+  title: Vedenie klubu
+  members:
+    - role: Predseda
+      name: Rastislav Nikel
+    - role: Podpredseda
+      name: Peter Ševčík
+    - role: Pokladník
+      name: xxxx
+    - role: Tajomník
+      name: xxxxx
+    - role: Riaditeľ turnajov
+      name: xxxxx
+
+schedule:
+  title: Časy a miesto stretnutí
+  intro: Stretávame sa každý piatok večer od 18:00 do 22:00 v Komunitnom centre Junior.
+  activities:
+    - time: "18:00-18:30"
+      description: Hra (volakedy pitie)
+    - time: "18:30-19:00"
+      description: Šachová lekcia alebo ukážka, alebo hra (volakedy pitie)
+    - time: "19:00-21:00"
+      description: Volná hra (volakedy pitie)
+
+membership:
+  title: Pridajte sa k nám
+  intro: "Noví členovia sú vždy vítaní! Ročné členské poplatky sú:"
+  fees:
+    - category: Dospelí
+      price: "100 €"
+    - category: Študenti
+      price: "60 €"
+    - category: Seniori
+      price: "60 €"
+    - category: Rodina
+      price: "Aktuálne neponúkame zlavu pre rodiny"
+  note: "(Veľa, ak prídete môžete zmenit :D)"
+  cta: Zastavte sa na prvú bezplatnú návštevu, aby ste nás spoznali pred vstupom.
