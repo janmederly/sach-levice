@@ -130,11 +130,74 @@ header {
     z-index: 99;
     box-shadow: $shadow-sm;
     
-    ul {
+    .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        width: 100%;
+    }
+    
+    .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 1rem;
+        margin-right: auto;
+        flex-shrink: 0;
+        
+        .hamburger {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            position: relative;
+            transition: $transition;
+            
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                width: 25px;
+                height: 3px;
+                background: white;
+                transition: $transition;
+            }
+            
+            &::before {
+                top: -8px;
+            }
+            
+            &::after {
+                bottom: -8px;
+            }
+        }
+        
+        &[aria-expanded="true"] {
+            .hamburger {
+                background: transparent;
+                
+                &::before {
+                    top: 0;
+                    transform: rotate(45deg);
+                }
+                
+                &::after {
+                    bottom: 0;
+                    transform: rotate(-45deg);
+                }
+            }
+        }
+    }
+    
+    .nav-menu {
         display: flex;
         justify-content: center;
         list-style: none;
         gap: 0.5rem;
+        margin: 0;
+        padding: 0;
     }
     
     li {
@@ -490,13 +553,29 @@ footer {
     }
     
     .main-nav {
-        ul {
+        .nav-toggle {
+            display: block;
+        }
+        
+        .nav-menu {
+            display: none;
             flex-direction: column;
+            width: 100%;
             gap: 0;
+            margin-top: 0;
+            padding-top: 0;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: $secondary-color;
+            
+            &.active {
+                display: flex;
+            }
         }
         
         a {
-            padding: 0.875rem 1.5rem;
+            padding: 1rem 1.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
     }
@@ -557,6 +636,113 @@ footer {
     .card,
     .post-card {
         padding: 1.5rem;
+    }
+}
+
+// Mobile Optimizations
+@media (max-width: 768px) {
+    // Improve touch targets
+    button, .btn, a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    // Better spacing for mobile
+    .container {
+        padding: 0 15px;
+    }
+    
+    // Optimize images
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    // Better form elements
+    input, select, textarea {
+        font-size: 16px; // Prevents zoom on iOS
+    }
+    
+    // Optimize tables
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    // Better code blocks
+    pre {
+        font-size: 0.875rem;
+        padding: 1rem;
+    }
+    
+    code {
+        font-size: 0.875rem;
+        word-break: break-word;
+    }
+}
+
+// Small mobile devices
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+    
+    .hero {
+        padding: 2rem 0;
+        
+        h1 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .lead {
+            font-size: 1rem;
+        }
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .card,
+    .post-card {
+        padding: 1.25rem;
+        
+        h3 {
+            font-size: 1.25rem;
+        }
+    }
+    
+    .featured,
+    .recent-posts {
+        padding: 2rem 0;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    footer {
+        padding: 2rem 0 1rem;
+        
+        .footer-content {
+            gap: 1.5rem;
+        }
+    }
+}
+
+// Very small devices
+@media (max-width: 360px) {
+    .hero h1 {
+        font-size: 1.3rem;
+    }
+    
+    .btn {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.85rem;
     }
 }
 

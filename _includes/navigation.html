@@ -1,6 +1,9 @@
 <nav class="main-nav">
   <div class="container">
-    <ul>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+    <ul class="nav-menu">
       {% for item in site.navigation %}
         <li><a href="{{ item.url | relative_url }}" {% if page.url == item.url %}class="active"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}

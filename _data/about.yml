@@ -36,12 +36,12 @@ membership:
   intro: "Noví členovia sú vždy vítaní! Ročné členské poplatky sú:"
   fees:
     - category: Dospelí
-      price: "100 €"
+      price: "xxx €"
     - category: Študenti
-      price: "60 €"
+      price: "xx €"
     - category: Seniori
-      price: "60 €"
+      price: "xx €"
     - category: Rodina
-      price: "Aktuálne neponúkame zlavu pre rodiny"
+      price: "xxx €"
   note: "(Veľa, ak prídete môžete zmenit :D)"
-  cta: Zastavte sa na prvú bezplatnú návštevu, aby ste nás spoznali pred vstupom.
+  cta: Členský poplatok nie je potrebné platiť pri prvých návštevách

@@ -134,3 +134,95 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .resources-container {
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    
+    .resources-container h1 {
+        font-size: 2rem;
+    }
+    
+    .resources-container > p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .resource-section {
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .resource-section h2 {
+        font-size: 1.5rem;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .file-item {
+        padding: 1.25rem;
+    }
+    
+    .file-item:hover {
+        transform: translateX(4px);
+    }
+    
+    .file-name {
+        font-size: 1.125rem;
+    }
+    
+    .file-meta {
+        gap: 1rem;
+        font-size: 0.8125rem;
+    }
+    
+    .file-download {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.875rem;
+    }
+    
+    .empty-state {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .resources-container h1 {
+        font-size: 1.75rem;
+    }
+    
+    .resource-section {
+        padding: 1rem;
+    }
+    
+    .resource-section h2 {
+        font-size: 1.25rem;
+    }
+    
+    .file-item {
+        padding: 1rem;
+    }
+    
+    .file-name {
+        font-size: 1rem;
+    }
+    
+    .file-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .file-download {
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem 1rem;
+    }
+    
+    .category-tag {
+        font-size: 0.6875rem;
+        padding: 0.25rem 0.625rem;
+    }
+}

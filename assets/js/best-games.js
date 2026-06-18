@@ -9,11 +9,30 @@ let moveHistory = [];
 
 // Initialize the chess board
 function initializeBoard() {
+    const boardElement = document.getElementById('chessboard');
+    
     board = Chessboard('chessboard', {
         draggable: false,
         position: 'start',
-        pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png'
+        pieceTheme: 'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png',
+        appearSpeed: 0
     });
+    
+    // Make board responsive on window resize
+    window.addEventListener('resize', function() {
+        if (board) {
+            setTimeout(() => {
+                board.resize();
+            }, 100);
+        }
+    });
+    
+    // Initial resize to ensure proper size
+    setTimeout(() => {
+        if (board) {
+            board.resize();
+        }
+    }, 100);
 }
 
 // Load selected game from dropdown
